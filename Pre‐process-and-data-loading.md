@@ -40,13 +40,15 @@ python utilities/parse_speclist.py -i speclist.txt -o speclist.tsv
 ```
 2. Run the `load_data` command from Django, inside the `hint` service container. Be sure to ensure the interaction files are [appropriately named](#interaction-file-naming) __before__ running the following command:
 ```bash
-python manage.py load_data /home/app/data/interactions/ \
+python manage.py load_data 2024 \
+                           03 \
+                           /home/app/data/interactions/ \
                            /home/app/data/psi-mi.obo \
                            /home/app/data/proteins-meta.txt \
                            /home/app/data/speclist.tsv \
                            /home/app/data/tissue-meta.txt
 ```
-> Note that in your case the paths ato the files above may be different, and you need to take care of ensuring the data sources are bind mounted to the service, or are available in a named volume inside the Docker container. 
+> Note that in your case the paths ato the files above may be different, and you need to take care of ensuring the data sources are bind mounted to the service, or are available in a named volume inside the Docker container. Also, the first two arguments are `<year>` and `<month>`, and they must not exist, or the script will fail. If you put a `year-month` combination that is previous to existing files in the raw files directory, all "newer" versions will be ignored in the Download pages.
 3. Run the `update_pubmed` command from Django, inside the `hint` service container:
 ```bash
 python manage.py update_pubmed
